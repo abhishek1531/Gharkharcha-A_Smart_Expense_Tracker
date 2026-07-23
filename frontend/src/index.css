@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: #f8faf9;
+  color: #1f2937;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Feature 7: Dark Mode - applied globally via the "dark" class on <html> */
+html.dark body {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+.card {
+  @apply bg-white rounded-xl shadow-sm border border-gray-100 p-5 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-100;
+}
+
+.btn-primary {
+  @apply bg-primary-500 hover:bg-primary-600 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 dark:bg-primary-600 dark:hover:bg-primary-700;
+}
+
+.btn-secondary {
+  @apply bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg transition-colors duration-200 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-gray-100;
+}
+
+.input-field {
+  @apply w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white text-gray-900 placeholder-gray-400 dark:bg-gray-900 dark:border-gray-600 dark:text-gray-100 dark:placeholder-gray-500;
+}
+
+/* Generic text-color safety nets for dark mode - covers any page/element
+   that still uses the plain Tailwind gray scale without an explicit dark:
+   variant (headings, labels, helper text, table cells, dropdown options). */
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark label,
+html.dark p,
+html.dark span,
+html.dark li,
+html.dark td,
+html.dark th {
+  color: inherit;
+}
+
+html.dark select,
+html.dark option {
+  background-color: #111827;
+  color: #e5e7eb;
+}
+
+html.dark ::placeholder {
+  color: #6b7280;
+}
+
+/* Recharts tooltips/legends render as plain SVG/HTML with inline light-mode
+   styles by default - override so they stay readable in dark mode. */
+html.dark .recharts-default-tooltip {
+  background-color: #1f2937 !important;
+  border-color: #374151 !important;
+  color: #e5e7eb !important;
+}
+html.dark .recharts-legend-item-text {
+  color: #d1d5db !important;
+}
+html.dark .recharts-cartesian-axis-tick-value tspan {
+  fill: #9ca3af;
+}
+html.dark .recharts-text {
+  fill: #d1d5db;
+}
+
+/* Toast notifications (Budget Notifications - Final Feature) */
+@keyframes toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toast-slide-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+.toast-enter {
+  animation: toast-slide-in 0.25s ease-out;
+}
+
+.toast-exit {
+  animation: toast-slide-out 0.25s ease-in forwards;
+}
