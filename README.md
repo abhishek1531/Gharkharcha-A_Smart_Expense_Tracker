@@ -1,107 +1,208 @@
-# GharKharcha – Smart Expense Tracker for Indian Households
+# GharKharcha – Smart Expense Management System
 
-A full-stack MERN (MongoDB, Express, React, Node.js) expense tracker built with an MVC architecture.
+GharKharcha is a full-stack MERN based smart expense management application designed for Indian households to track expenses, manage budgets, analyze spending patterns, and improve financial awareness.
 
-## Project Structure
+The application provides a modern and intuitive platform for managing daily expenses with smart automation, analytics, voice-based entry, multilingual support, and personalized budget monitoring.
 
-```
-ghar-kharcha/
-├── backend/          # Node.js + Express + MongoDB API
-└── frontend/         # React (Vite) + Tailwind CSS
-```
+---
 
-## Features (v1.0 — as documented)
+# 🚀 Features
 
-1. **Authentication** – Register, Login, Logout, Protected Routes, JWT
-2. **Expense Management** – Add / Edit / Delete / View expenses
-3. **Categories** – Milk, Grocery, Vegetables, Electricity, Rent, Petrol, EMI, Recharge, Medicine, Entertainment, Others
-4. **Dashboard** – Total expense, monthly expense, budget remaining, recent transactions, highest spending category
-5. **Budget** – Set monthly budget, budget used/remaining/percentage
-6. **Search & Filter** – Search by name; filter by category, date, month; sort by latest/oldest/highest/lowest
-7. **Reports** – Pie chart, bar chart, line chart (Recharts)
+## 🔐 Secure Authentication
 
-## Tech Stack
+- User registration and login
+- JWT based authentication
+- Protected routes
+- Secure password validation
+- Profile management
 
-- **Frontend:** React.js (Vite), Tailwind CSS, React Router, Axios, Context API, React Hook Form, Recharts, React Icons
-- **Backend:** Node.js, Express.js
-- **Database:** MongoDB Atlas, Mongoose
-- **Auth:** JWT, bcryptjs
 
-## Getting Started
+## 💰 Smart Expense Management
 
-### 1. Backend Setup
+- Add, update and delete expenses
+- Track household expenses
+- Category based expense organization
+- Search and filter expenses
+- Sort expenses based on date and amount
 
-```bash
-cd backend
-npm install
-cp .env.example .env
-# Edit .env and add your MongoDB URI and JWT secret
-npm run dev
-```
 
-Backend runs on `http://localhost:5000` by default.
+## 🎤 Voice Expense Entry
 
-### 2. Frontend Setup
+- Browser-based voice expense input using Web Speech API
+- Automatically extracts:
+  - Expense title
+  - Amount
+  - Category
 
-```bash
-cd frontend
-npm install
-cp .env.example .env
-# Edit .env if your backend runs on a different URL
-npm run dev
-```
+Examples:
 
-Frontend runs on `http://localhost:5173` by default.
+- "Milk 60"
+- "Petrol 1200"
+- "Fridge 5 lakh"
+- "Medicine 450"
 
-### 3. Environment Variables
 
-**backend/.env**
-```
-PORT=5000
-MONGO_URI=mongodb+srv://<username>:<password>@cluster0.mongodb.net/gharkharcha
-JWT_SECRET=your_jwt_secret_key_here
-JWT_EXPIRES_IN=7d
-CLIENT_URL=http://localhost:5173
-```
+## 📊 Analytics Dashboard
 
-**frontend/.env**
-```
-VITE_API_BASE_URL=http://localhost:5000/api
-```
+- Expense overview dashboard
+- Weekly and monthly spending analysis
+- Category-wise expense insights
+- Interactive charts and visual reports
 
-## API Endpoints
 
-### Authentication
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `GET /api/auth/profile` (protected)
-- `PUT /api/auth/profile` (protected — update display name)
+## 💳 Budget Management
 
-### Expenses
-- `GET /api/expenses` (supports `?search=&category=&date=&month=&sort=`)
-- `GET /api/expenses/:id`
-- `POST /api/expense`
-- `PUT /api/expense/:id`
-- `DELETE /api/expense/:id`
+- Monthly budget tracking
+- Remaining budget calculation
+- Smart spending alerts
 
-### Budget
-- `GET /api/budget`
-- `PUT /api/budget`
+Budget monitoring includes:
 
-### Dashboard
-- `GET /api/dashboard`
+- 50% usage warning
+- 75% usage warning
+- 80% warning
+- 90% warning
+- 100% budget reached
+- Budget exceeded alerts
 
-### Categories
-- `GET /api/categories`
 
-## Deployment
+## 🔔 Notification System
 
-- **Frontend** → Vercel
-- **Backend** → Render
-- **Database** → MongoDB Atlas
+- Real-time expense activity notifications
+- Budget warning notifications
+- Notification history
+- Unread notification tracking
 
-Set the `CLIENT_URL` env var on the backend to your deployed frontend URL, and `VITE_API_BASE_URL` on the frontend to your deployed backend API URL.
 
-## Notes
+## 🌍 Multilingual Support
 
-This is v1.0 of the project, matching the original documentation exactly. Future (v2.0) features like Dark Mode, AI Expense Analysis, OCR Receipt Scanner, etc. are intentionally NOT included in this version.
+Supports multiple languages:
+
+- English
+- Hindi
+- Tamil
+- Telugu
+- Punjabi
+- Bengali
+- Gujarati
+- Kannada
+
+Complete application interface adapts according to selected language.
+
+
+## 🌙 Dark Mode
+
+- Light and dark theme support
+- Persistent user preference
+- Improved accessibility
+
+
+## 📄 Export Functionality
+
+- Export expense reports as PDF
+- Export expense data as CSV
+
+
+## 🔁 Recurring Expenses
+
+Supports recurring expense management:
+
+- Weekly expenses
+- Monthly expenses
+- Yearly expenses
+
+
+## 🔎 Smart Expense Categorization
+
+Automatically suggests categories based on expense keywords.
+
+Examples:
+
+- Fridge / Laptop → Electronics
+- Petrol / Uber → Transport
+- Medicine → Healthcare
+- Netflix → Entertainment
+
+
+---
+
+# 🛠️ Tech Stack
+
+## Frontend
+
+- React.js
+- Vite
+- React Router
+- Tailwind CSS
+- Context API
+- React Hook Form
+- Recharts
+- Axios
+- React i18next
+
+
+## Backend
+
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT Authentication
+
+
+---
+
+# 📂 Application Overview
+
+GharKharcha follows a modular full-stack architecture:
+
+- React based responsive frontend
+- RESTful backend APIs
+- MongoDB database integration
+- Secure authentication flow
+- Reusable component architecture
+
+
+---
+
+# 📸 Screenshots
+
+(Add project screenshots)
+
+- Landing Page
+- Dashboard
+- Expense Management
+- Voice Expense Entry
+- Analytics Dashboard
+- Dark Mode
+
+
+---
+
+# 🚀 Deployment
+
+The application is deployed using:
+
+- Frontend: Vercel
+- Backend: Render
+- Database: MongoDB Atlas
+
+
+---
+
+# 🔮 Future Enhancements
+
+- AI based financial recommendations
+- Receipt scanning
+- Mobile application
+- Advanced expense predictions
+
+
+---
+
+# 👨‍💻 Author
+
+**Abhishek Singh**
+
+GitHub:
+https://github.com/abhishek1531
