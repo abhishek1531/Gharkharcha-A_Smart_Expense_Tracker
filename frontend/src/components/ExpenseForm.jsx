@@ -241,10 +241,11 @@ const ExpenseForm = ({ defaultValues, onSubmit, submitLabel, loading }) => {
               <label className="text-xs font-medium text-gray-600 dark:text-gray-400">
                 {t("forms.frequency")}
               </label>
-              <select className="input-field mt-1" {...register("recurringFrequency")}>
-                <option value="weekly">{t("forms.weekly")}</option>
-                <option value="monthly">{t("forms.monthly")}</option>
-                <option value="yearly">{t("forms.yearly")}</option>
+              <select>
+              <option value="Daily">Daily</option>
+              <option value="Weekly">Weekly</option>
+              <option value="Monthly">Monthly</option>
+              <option value="Yearly">Yearly</option>
               </select>
             </div>
             <div>
